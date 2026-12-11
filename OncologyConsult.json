@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/medical-oncology-consultation.schema.json",
+  "title": "Medical Oncology Consultation Form",
+  "description": "Structured clinical data schema for a medical oncology outpatient or inpatient consultation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reasonForConsultation": {
+      "type": "string",
+      "title": "Motif de consultation",
+      "minLength": 1,
+      "x-widget": "textbox"
+    },
+    "anamnesis": {
+      "type": "string",
+      "title": "Anamnèse",
+      "x-widget": "textarea",
+      "x-rows": 8
+    },
+    "adverseEvents": {
+      "type": "array",
+      "title": "Effets indésirables",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "grade",
+          "startDate"
+        ],
+        "properties": {
+          "adverseEvent": {
+            "type": "string",
+            "title": "Evènement indésirable",
+            "description": "Term describing the adverse event (ideally aligned with MedDRA / CTCAE terminology).",
+            "minLength": 1,
+            "x-widget": "textbox"
+          },
+          "grade": {
+            "type": "integer",
+            "title": "Grade CTCAE",
+            "description": "CTCAE severity grade (1: Mild, 2: Moderate, 3: Severe, 4: Life-threatening, 5: Death).",
+            "minimum": 1,
+            "maximum": 5,
+            "x-widget": "combobox"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "title": "Date de début",
+            "x-widget": "date-picker"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "title": "Date de fin",
+            "x-widget": "date-picker"
+          }
+        }
+      }
+    },
+    "ecog": {
+      "type": "integer",
+      "title": "ECOG Performance Status",
+      "description": "Score de performance ECOG",
+      "minimum": 0,
+      "maximum": 4,
+      "x-widget": "option-button"
+    },
+    "weight": {
+      "type": "number",
+      "title": "Poids [kg]",
+      "exclusiveMinimum": 0,
+      "maximum": 500,
+      "x-control": "textbox"
+    },
+    "height": {
+      "type": "number",
+      "title": "Taille [cm]",
+      "exclusiveMinimum": 0,
+      "maximum": 300,
+      "x-control": "textbox"
+    },
+    "bloodPressure": {
+      "type": "object",
+      "title": "Tension artérielle [mmHg]",
+      "additionalProperties": false,
+      "required": [
+        "systolic",
+        "diastolic"
+      ],
+      "properties": {
+        "systolic": {
+          "type": "integer",
+          "title": "Systolique",
+          "minimum": 30,
+          "maximum": 350,
+          "x-control": "textbox"
+        },
+        "diastolic": {
+          "type": "integer",
+          "title": "Diastolique",
+          "minimum": 10,
+          "maximum": 250,
+          "x-control": "textbox"
+        }
+      }
+    },
+    "heartRate": {
+      "type": "integer",
+      "title": "Fréquence cardiaque [/min]",
+      "minimum": 10,
+      "maximum": 350,
+      "x-control": "textbox"
+    },
+    "spO2": {
+      "type": "integer",
+      "title": "SpO2 [%]",
+      "minimum": 0,
+      "maximum": 100,
+      "x-control": "textbox"
+    },
+    "temperature": {
+      "type": "number",
+      "title": "Température [°C]",
+      "minimum": 25,
+      "maximum": 45,
+      "x-control": "textbox"
+    },
+    "physicalExamination": {
+      "type": "string",
+      "title": "Examen clinique",
+      "x-control": "textarea",
+      "x-rows": 5
+    },
+    "complementaryExaminations": {
+      "type": "string",
+      "title": "Examens complémentaires",
+      "x-control": "textarea",
+      "x-rows": 5
+    },
+    "discussion": {
+      "type": "string",
+      "title": "Discussion",
+      "x-control": "textarea",
+      "x-rows": 8
+    },
+    "treatment": {
+      "type": "string",
+      "title": "Traitements / interventions",
+      "x-control": "textarea",
+      "x-rows": 3
+    },
+    "planReminder": {
+      "type": "string",
+      "title": "Projet thérapeutique / rappel",
+      "x-control": "textarea",
+      "x-rows": 5
+    }
+  }
+}
